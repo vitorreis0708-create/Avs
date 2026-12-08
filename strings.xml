@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Aviso Apps</string>
+    <string name="service_desc">Detecta qual aplicativo está aberto para mostrar os seus avisos e o tempo de uso.</string>
+</resources>
