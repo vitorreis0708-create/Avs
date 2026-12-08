@@ -11,6 +11,30 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Organizar pastas do projeto
+        run: |
+          set -e
+          mkdir -p app/src/main/java/com/vitor/avisoapps app/src/main/res/xml app/src/main/res/values
+
+          if [ -f AndroidManifest.xml ]; then mv AndroidManifest.xml app/src/main/AndroidManifest.xml; fi
+          if ls ./*.java >/dev/null 2>&1; then mv ./*.java app/src/main/java/com/vitor/avisoapps/; fi
+          if [ -f accessibility_config.xml ]; then mv accessibility_config.xml app/src/main/res/xml/accessibility_config.xml; fi
+          if [ -f strings.xml ]; then mv strings.xml app/src/main/res/values/strings.xml; fi
+
+          for f in ./*.gradle; do
+            [ -f "$f" ] || continue
+            [ "$f" = "./settings.gradle" ] && continue
+            if grep -q "namespace" "$f"; then mv "$f" app/build.gradle; fi
+          done
+          for f in ./build*.gradle; do
+            [ -f "$f" ] || continue
+            [ "$f" = "./build.gradle" ] && continue
+            mv "$f" build.gradle
+          done
+
+          echo "Estrutura final:"
+          find . -path ./.git -prune -o -path ./.github -prune -o -type f -print | sort
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
